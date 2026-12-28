@@ -16,6 +16,10 @@ void initMemBlock(uint32 freeMemSize){
     uint32  blockLen = (blocks * sizeof(memBlock));
     uint8 * blockAddr = ALIGN(kernelEndAddr + blockLen, PAGE_SIZE);
 
+    blocks -= blockLen / PAGE_SIZE;
+    if(blocks < 1)
+        kernelPanic();
+
     memBlock * block = (memBlock *) kernelEndAddr;
 
     block[0].next = &block[1];

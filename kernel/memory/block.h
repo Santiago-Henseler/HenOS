@@ -2,10 +2,11 @@
 #define BLOCK_H
 
 // Headers extra
+#include <page.h>
 #include <stdint.h>
 #include <stdmem.h>
 #include <stdbool.h>
-#include <page.h>
+#include <kernelPanic.h>
 
 typedef struct memBlock{
     void * addr;

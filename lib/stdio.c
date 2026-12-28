@@ -30,7 +30,7 @@ int printf(char* str, ...){
                     break;
                 case 'c':
                     char c = va_arg(args, int);
-                    char * formatC[2] = {c, '\0'};
+                    char formatC[2] = {c, '\0'};
                     strConcat(formatC, &txt);
                     break;
                 case 'i':
@@ -75,7 +75,7 @@ int printf(char* str, ...){
 }
 
 int putChar(char c){
-    char * format[2] = {c, '\0'};
+    char format[2] = {c, '\0'};
     return printf(format);
 }
 

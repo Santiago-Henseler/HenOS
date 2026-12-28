@@ -17,7 +17,6 @@ void interruptSoftware(InterruptRegisters * interruptRegs){
     printf("eip => %x  esp => %x  flags => %x \n", interruptRegs->eip, interruptRegs->esp, interruptRegs->eflags);
 
     killProcess();
-    sched();
 }
 
 void interruptHardware(InterruptRegisters * interruptRegs){
@@ -42,8 +41,6 @@ void keyboardInterrupt(InterruptRegisters *interruptRegs){
 void clockInterrupt(InterruptRegisters * interruptRegs){
     // ACK de la interrupcion al PIC
     ackPic(interruptRegs->interrupt-SOFTWARE_INT);
-
-    interruptRegs->eip = (uint32)(&sched);
 }
 
 void floppyDiskInterrupt(InterruptRegisters * interruptRegs){
@@ -91,4 +88,5 @@ void interrupthandler(InterruptRegisters * interruptRegs){
     }else{
         hardwareHandlers[interruptRegs->interrupt-SOFTWARE_INT](interruptRegs);
     }
+    sched();
 }

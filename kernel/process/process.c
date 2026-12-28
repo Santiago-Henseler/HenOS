@@ -55,7 +55,13 @@ void execProcess(uint8 pid){
 }
 
 void interruptProcess(InterruptRegisters regs){
+    if(actualProcess == NULL)
+        return;
+
     actualProcess->regs = regs;
+    actualProcess->state = READY;
+    
+    actualProcess = NULL;
 }
 
 void killProcess(){

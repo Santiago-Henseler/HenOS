@@ -48,26 +48,30 @@ void * getAllocBlock(uint32 size){
     if(rootAllocBlock == NULL)
         rootAllocBlock = newAllockBlock();
 
-    allockBlock * candidate = NULL;
+    allockBlock * candidate = rootAllocBlock;
     allockBlock * act = rootAllocBlock;
-    allockBlock * last = NULL;
 
+    bool found = false;
     while(act != NULL){
         // de todos los bloques agarro el mas chiquito
         if (!act->used && act->size >= realSize) {
-            if(!candidate)
-                if (act->size < candidate->size)
-                    candidate = act;
+            if (act->size < candidate->size){
+                candidate = act;
+                found = true;
+            }
         }
-        last = act;
         act = act->next;
     }
-    if(candidate == NULL){
+    if(!found){
         // si se recorrio todos y no entraba, pido otro bloque
         allockBlock * new = newAllockBlock();
         if(new == NULL)
             return NULL;
-        last->next = new;
+
+        allockBlock * tmp = rootAllocBlock->next;
+        rootAllocBlock->next = new;
+        new->next = tmp;
+
         candidate = new;
     }
     
@@ -78,24 +82,6 @@ void * getAllocBlock(uint32 size){
 
     candidate->used = true;
     return candidate->addr;
-}
-
-void memCopy(void * src, void * dst, uint32 size){
-
-    uint8 * dstB = (uint8 *) dst;
-    uint8 * srcB = (uint8 *) src;
-
-    for(uint32 i = 0; i < size; i++)
-        dstB[i] = srcB[i]; 
-
-}
-
-void memSet(void * dst, uint8 value, uint32 size){
-
-    uint8 * dstB = (uint8 *) dst;
-
-    for(uint32 i = 0; i < size; i++)
-        dstB[i] = value; 
 }
 
 void * malloc(uint32 size){
@@ -172,4 +158,22 @@ void free(void * ptr) {
 
     if(act->size == PAGE_SIZE)
         freeBlock(act);
+}
+
+void memCopy(void * src, void * dst, uint32 size){
+
+    uint8 * dstB = (uint8 *) dst;
+    uint8 * srcB = (uint8 *) src;
+
+    for(uint32 i = 0; i < size; i++)
+        dstB[i] = srcB[i]; 
+
+}
+
+void memSet(void * dst, uint8 value, uint32 size){
+
+    uint8 * dstB = (uint8 *) dst;
+
+    for(uint32 i = 0; i < size; i++)
+        dstB[i] = value; 
 }

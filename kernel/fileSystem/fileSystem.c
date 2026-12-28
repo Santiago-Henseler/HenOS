@@ -29,9 +29,9 @@ static superBlock sb;
 superBlock *sBlock = &sb;
 
 // TODO: esto deberia de ser parte de cada proceso
-inode *cwd;
+inode *cwd = NULL;
 int cwdBlock;
-nodeDirectory * memFs;
+nodeDirectory * memFs = NULL;
 
 int getFreeBlock(){
     int freeBlock = -1;
@@ -360,5 +360,5 @@ void initFileSystem(){
     if(nodeDir == NULL)
         kernelPanic();
 
-    memCopy(nodeDir, memFs, sizeof(nodeDirectory));
+    memFs = nodeDir;
 }
