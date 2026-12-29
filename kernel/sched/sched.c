@@ -14,7 +14,7 @@ void sched(){
     }else if(actualProcess == NULL && procs->size > 0){
         next = procs->size-1;
     }else{
-        yield();
+        return;
     }
 
     actualProcess = procs->proc[next];

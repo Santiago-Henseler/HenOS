@@ -111,7 +111,6 @@ int floppyDiskAction(int blockNum, uint8 buffer[FLOPPY_BLOCK_SIZE], bool write){
 
     setupDMA(floppyDmaBuffer, FLOPPY_BLOCK_SIZE, write ? DMA_WRITE : DMA_READ);
 
-
     floppySeek(cylinder, head, 0);
 
     // Indico la accion a ejecutar

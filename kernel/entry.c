@@ -44,7 +44,7 @@ void main(uint32 memRamSize){
     mapPage(ALIGN(getRamBlock(), PAGE_SIZE), ((char*) 0x280000), PAGE_FLAG_PRESENT | PAGE_FLAG_USER);
     memCopy(buffer, ((char*) 0x280000), 80);
     newProcess(((char*) 0x280000));
-    
+
     sched();
 
     for (;;);
